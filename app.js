@@ -186,9 +186,9 @@ document.querySelectorAll('[data-detail]').forEach(button => button.addEventList
   dialog.querySelector('.close-dialog').focus({preventScroll: true});
 }));
 let cardMotion;let cardClosing=false;
-function cardOrigin(source,target=dialog){
+function cardOrigin(source,target=dialog,rotation=-18){
  const from=source.getBoundingClientRect(),to=target.getBoundingClientRect();
- return `translate(${from.left+from.width/2-to.left-to.width/2}px,${from.top+from.height/2-to.top-to.height/2}px) scale(${Math.max(.12,Math.min(1,from.width/to.width))},${Math.max(.12,Math.min(1,from.height/to.height))}) perspective(1200px) rotateY(-18deg)`;
+ return `translate(${from.left+from.width/2-to.left-to.width/2}px,${from.top+from.height/2-to.top-to.height/2}px) scale(${Math.max(.12,Math.min(1,from.width/to.width))},${Math.max(.12,Math.min(1,from.height/to.height))}) perspective(1200px) rotateY(${rotation}deg)`;
 }
 function animateCardOpen(source){
  cardClosing=false;dialog.classList.remove('card-closing');
@@ -207,7 +207,18 @@ function closeCard(){
  const style=getComputedStyle(dialog);
  const light=matchMedia('(max-width:600px)').matches?{boxShadow:[style.boxShadow,'0 0 0 #8fffd500'],backgroundColor:[style.backgroundColor,'#101a28'],borderColor:[style.borderColor,'#40586a']}:{};
  cardMotion?.cancel();dialog.classList.add('card-closing');
- cardMotion=dialog.animate({transform:[current,cardOrigin(previousFocus)],opacity:[currentOpacity,0],...light},{duration:380,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+ // Trial a shorter, flatter return on the Skills preview.
+ const skillsPreview = previousFocus?.dataset.detail === 'skillsPreview';
+ const destination = cardOrigin(previousFocus, dialog, skillsPreview ? 0 : -18);
+ cardMotion = dialog.animate({
+  transform: [current, destination],
+  opacity: skillsPreview ? [currentOpacity, currentOpacity, 0] : [currentOpacity, 0],
+  ...light
+ }, {
+  duration: skillsPreview ? 320 : 380,
+  easing: skillsPreview ? 'cubic-bezier(.2,.7,.3,1)' : 'cubic-bezier(.4,0,.2,1)',
+  fill: 'forwards'
+ });
  cardMotion.finished.then(()=>{dialog.close();cardMotion.cancel();dialog.classList.remove('card-closing');cardClosing=false;}).catch(()=>{});
 }
 dialog.addEventListener('cancel',event=>{event.preventDefault();closeCard();});
