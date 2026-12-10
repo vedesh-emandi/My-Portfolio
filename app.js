@@ -213,6 +213,56 @@ function closeCard(){
 dialog.addEventListener('cancel',event=>{event.preventDefault();closeCard();});
 dialog.querySelectorAll('.close-dialog,.close-text').forEach(b=>b.addEventListener('click',()=>closeCard()));
 dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeCard();}});
+// Start the destination cue once scrolling settles so it is visible on arrival.
+let cancelHeadingHighlight = () => {};
+function highlightDestination(section, source, reducedMotion) {
+  cancelHeadingHighlight();
+  const heading = section.querySelector('h2');
+  if (!heading) return;
+  const marker = source?.querySelector('.node-number, .core-icon') || source;
+  const accent = marker ? getComputedStyle(marker).color : '#8fffd5';
+  let frame = 0;
+  let timer = 0;
+  let motions = [];
+  const cleanup = () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    motions.forEach(motion => motion.cancel());
+  };
+  cancelHeadingHighlight = cleanup;
+  const show = () => {
+    motions = [heading, ...heading.querySelectorAll('span')].map(text => {
+      const style = getComputedStyle(text);
+      const resting = {color: style.color, webkitTextFillColor: style.webkitTextFillColor, textShadow: style.textShadow};
+      const highlighted = {color: accent, webkitTextFillColor: accent, textShadow: '0 0 18px color-mix(in srgb, ' + accent + ' 25%, transparent)'};
+      return text.animate(reducedMotion ? [highlighted, highlighted] : [
+        {...resting, offset: 0},
+        {...highlighted, offset: 0.15},
+        {...highlighted, offset: 0.55},
+        {...resting, offset: 1}
+      ], {duration: reducedMotion ? 1 : 1600, fill: reducedMotion ? 'forwards' : 'none', easing: 'ease-out'});
+    });
+    timer = setTimeout(cleanup, reducedMotion ? 1400 : 1650);
+  };
+  if (reducedMotion) {
+    show();
+    return;
+  }
+  let lastY = scrollY;
+  let settledFrames = 0;
+  const started = performance.now();
+  const waitForArrival = now => {
+    settledFrames = Math.abs(scrollY - lastY) < 0.5 ? settledFrames + 1 : 0;
+    lastY = scrollY;
+    if (settledFrames >= 5 || now - started > 2400) {
+      show();
+    } else {
+      frame = requestAnimationFrame(waitForArrival);
+    }
+  };
+  frame = requestAnimationFrame(waitForArrival);
+}
+
 dialog.addEventListener('close', () => {
   dialog.classList.remove('mobile-card-open');
   previousFocus?.classList.remove('mobile-selected');
@@ -223,6 +273,7 @@ dialog.addEventListener('close', () => {
     section.focus({preventScroll: true});
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     section.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth'});
+    highlightDestination(section, previousFocus, reducedMotion);
   } else {
     previousFocus?.focus({preventScroll: true});
   }
