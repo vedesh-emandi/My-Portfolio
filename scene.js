@@ -230,11 +230,4 @@
    opening.push(connectionLines[i].animate([{opacity:0,scale:'0 1'},{opacity:1,scale:'1 1'}],{delay:1450+i*120,duration:620,easing:'ease-out',fill:'backwards'}));
   });
  }
- const destinations={experiencePreview:['#experience','Explore my experience'],skillsPreview:['#skills','Explore my toolkit'],workPreview:['#work','Explore selected work'],credentialsPreview:['#credentials','Explore credentials'],contactPreview:['#contact','See contact options'],introPreview:['#about','More about me']};
- scene.querySelectorAll('[data-detail]').forEach(button=>button.addEventListener('click',()=>{
-  const target=destinations[button.dataset.detail];if(!target)return;
-  const link=element('a',target[1]+' ↗','button primary preview-section-link');link.href=target[0];
-  link.addEventListener('click',event=>{event.preventDefault();dialog.close();requestAnimationFrame(()=>{const section=document.querySelector(target[0]);section.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});section.tabIndex=-1;section.focus({preventScroll:true});})});document.querySelector('#detail-content').append(link);
-  if(button.dataset.detail==='introPreview'){const resume=element('a','Download résumé ↓','text-link');resume.href='Vedesh-Emandi-Resume.pdf?v=20261203';resume.download='Vedesh-Emandi-Resume.pdf';resume.style.marginLeft='20px';document.querySelector('#detail-content').append(resume);}
- }));
 })();

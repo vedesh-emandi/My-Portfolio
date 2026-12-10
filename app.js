@@ -14,7 +14,82 @@ aag:{category:'Certification',number:'02 / SAVIYNT',title:'Saviynt AAG',subtitle
 google:{category:'Course certificates',number:'03 / GOOGLE · COURSERA',title:'Google Data Analytics',subtitle:'6 course certificates · Coursera',intro:'Six completed courses authorized by Google and offered through Coursera. Explore each certificate below.',certificates:[{"title": "Foundations: Data, Data, Everywhere", "file": "Google-Data-Analytics-Course-1", "issued": "January 16, 2025"}, {"title": "Ask Questions to Make Data-Driven Decisions", "file": "Google-Data-Analytics-Course-2", "issued": "February 17, 2025"}, {"title": "Prepare Data for Exploration", "file": "Google-Data-Analytics-Course-3", "issued": "March 8, 2025"}, {"title": "Process Data from Dirty to Clean", "file": "Google-Data-Analytics-Course-4", "issued": "March 12, 2025"}, {"title": "Analyze Data to Answer Questions", "file": "Google-Data-Analytics-Course-5", "issued": "April 17, 2025"}, {"title": "Share Data Through the Art of Visualization", "file": "Google-Data-Analytics-Course-6", "issued": "April 24, 2025"}],tags:['Google','Data analytics','Coursera']},
 accenture:{category:'Job simulation',number:'04 / ACCENTURE · FORAGE',title:'Data Analytics & Visualization',subtitle:'Accenture Job Simulation · Forage',certificate:{file:'Accenture-Certificate',issued:'May 22, 2024',width:1600,height:1131},heading:'Practical tasks completed',points:['Project understanding','Data cleaning & modeling','Data visualization & storytelling','Presenting to the client'],intro:'A learning experience in data analytics and visualization, completed through Forage.',tags:['Accenture','Data analytics','Visualization','Forage']}
 };
-Object.assign(details,{"introPreview":{"category":"Meet Vedesh","number":"IDENTITY / INTENTION / IMPACT","title":"The right access. The right people. By design.","subtitle":"Vedesh Emandi · IAM Analyst","intro":"I help enterprise teams make identity governance secure, reliable, and easier to manage.","heading":"A little context","points":["IAM Analyst at NextGen Identity, supporting the identity lifecycle with Saviynt EIC and Active Directory.","A computer science foundation, with experience across development and user experience."],"tags":["Andhra Pradesh, India","Identity & access management"]},"experiencePreview":{"category":"Quick preview","number":"01 / EXPERIENCE","title":"Access, in practice.","subtitle":"IAM Analyst · NextGen Identity","intro":"Supporting enterprise identity operations since February 2025.","points":["Around 50 access requests processed each week.","Provisioning, access changes, directory integration support, and incident resolution."],"tags":["Saviynt EIC","Active Directory","Identity lifecycle"]},"skillsPreview":{"category":"Quick preview","number":"02 / TOOLKIT","title":"A connected skill set.","subtitle":"Identity, integrations, code and people.","intro":"My toolkit connects identity governance with practical development and day-to-day operations.","points":["Saviynt EIC, IGA, Active Directory, LDAP and RBAC.","Python, Java, JavaScript, SQL and REST APIs.","Troubleshooting, documentation and collaboration."]},"workPreview":{"category":"Quick preview","number":"03 / SELECTED WORK","title":"Curiosity, put to work.","subtitle":"A builder’s foundation.","intro":"Projects and internships that shaped how I approach problems.","points":["Python desktop voice assistant for everyday tasks.","UI and web development at Symbiosys Technologies.","Android development with Kotlin and REST APIs."]},"credentialsPreview":{"category":"Quick preview","number":"04 / CREDENTIALS","title":"Learning that backs the work.","subtitle":"Computer science, identity governance and analytics.","intro":"B.Tech in Computer Science Engineering from GITAM University, with continued professional learning.","points":["Saviynt Advanced IGA and AAG credentials.","Six Google Data Analytics course certificates.","Accenture Data Analytics & Visualization job simulation."]},"contactPreview":{"category":"Quick preview","number":"05 / LET’S CONNECT","title":"Good conversations. Better possibilities.","subtitle":"Let’s build something useful.","intro":"Open to conversations about identity governance, cybersecurity and opportunities to contribute.","points":["Email: vedeshemandi@gmail.com","Connect with me on LinkedIn or explore my résumé."]}});
+Object.assign(details, {
+  introPreview: {
+    category: "Quick preview",
+    number: "MEET ME",
+    title: "Meet Vedesh",
+    subtitle: "I’m an IAM analyst at NextGen Identity.",
+    points: [
+      "I help manage access from onboarding through offboarding.",
+      "My background spans computer science and interface design."
+    ],
+    section: "about",
+    linkLabel: "More about me"
+  },
+  experiencePreview: {
+    category: "Quick preview",
+    number: "01 / EXPERIENCE",
+    title: "IAM operations",
+    subtitle: "I support enterprise access requests and incidents.",
+    points: [
+      "I process around 50 access requests a week.",
+      "I troubleshoot provisioning issues in Saviynt EIC and Active Directory."
+    ],
+    section: "experience",
+    linkLabel: "Explore my experience"
+  },
+  skillsPreview: {
+    category: "Quick preview",
+    number: "02 / TOOLKIT",
+    title: "My toolkit",
+    subtitle: "I work with identity platforms, directories and APIs.",
+    points: [
+      "Saviynt EIC for identity governance and access reviews.",
+      "Active Directory and LDAP for directory integration.",
+      "SQL and REST APIs for working with identity data."
+    ],
+    section: "skills",
+    linkLabel: "Explore my toolkit"
+  },
+  workPreview: {
+    category: "Quick preview",
+    number: "03 / SELECTED WORK",
+    title: "Selected work",
+    subtitle: "Three projects shaped how I build software.",
+    points: [
+      "A Python voice assistant for searches, weather and app control.",
+      "Responsive interfaces designed in Figma and built with React.",
+      "Android apps built with Kotlin and REST APIs."
+    ],
+    section: "work",
+    linkLabel: "Explore selected work"
+  },
+  credentialsPreview: {
+    category: "Quick preview",
+    number: "04 / CREDENTIALS",
+    title: "Education and credentials",
+    subtitle: "I studied computer science at GITAM University.",
+    points: [
+      "Saviynt Advanced IGA and AAG credentials.",
+      "Six Google Data Analytics course certificates."
+    ],
+    section: "credentials",
+    linkLabel: "Explore my credentials"
+  },
+  contactPreview: {
+    category: "Quick preview",
+    number: "05 / CONTACT",
+    title: "Let’s connect",
+    subtitle: "I’m open to IAM roles and conversations about identity governance.",
+    points: [
+      "Email me about a role or project.",
+      "Find me on LinkedIn for a professional introduction."
+    ],
+    section: "contact",
+    linkLabel: "See contact options"
+  }
+});
 const dialog=document.querySelector('#detail-dialog');let previousFocus;let previousOverflow='';
 function element(tag,text,className){const e=document.createElement(tag);e.textContent=text;if(className)e.className=className;return e;}
 function appendCertificate(content,d){
@@ -65,7 +140,51 @@ function appendCourseGallery(content,d){
   prev.addEventListener('click',()=>showCourse(current-1));next.addEventListener('click',()=>showCourse(current+1));
   showCourse(0,false);
 }
-document.querySelectorAll('[data-detail]').forEach(button=>button.addEventListener('click',()=>{const d=details[button.dataset.detail];if(!d)return;previousFocus=button;document.querySelector('#detail-category').textContent=d.category;document.querySelector('#detail-number').textContent=d.number;document.querySelector('#detail-title').textContent=d.title;document.querySelector('#detail-subtitle').textContent=d.subtitle;const content=document.querySelector('#detail-content');content.replaceChildren(element('p',d.intro));dialog.classList.toggle('certificate-dialog',!!(d.certificate||d.certificates));if(d.certificate)appendCertificate(content,d);if(d.certificates)appendCourseGallery(content,d);if(d.heading)content.append(element('h3',d.heading));if(d.points){const list=document.createElement('ul');d.points.forEach(p=>list.append(element('li',p)));content.append(list);}if(d.tags){const tags=element('div','','tags');tags.style.marginTop='28px';d.tags.forEach(t=>tags.append(element('span',t)));content.append(tags);}previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();dialog.scrollTop=0;dialog.querySelector('.dialog-content').scrollTop=0;animateCardOpen(button);document.querySelector('.close-dialog').focus({preventScroll:true});}));
+document.querySelectorAll('[data-detail]').forEach(button => button.addEventListener('click', () => {
+  const d = details[button.dataset.detail];
+  if (!d) return;
+  previousFocus = button;
+  document.querySelector('#detail-category').textContent = d.category;
+  document.querySelector('#detail-number').textContent = d.number;
+  document.querySelector('#detail-title').textContent = d.title;
+  document.querySelector('#detail-subtitle').textContent = d.subtitle;
+  const content = document.querySelector('#detail-content');
+  content.replaceChildren();
+  if (d.intro) content.append(element('p', d.intro));
+  dialog.classList.toggle('certificate-dialog', !!(d.certificate || d.certificates));
+  if (d.certificate) appendCertificate(content, d);
+  if (d.certificates) appendCourseGallery(content, d);
+  if (d.heading) content.append(element('h3', d.heading));
+  if (d.points) {
+    const list = document.createElement('ul');
+    d.points.forEach(point => list.append(element('li', point)));
+    content.append(list);
+  }
+  if (d.tags) {
+    const tags = element('div', '', 'tags');
+    tags.style.marginTop = '28px';
+    d.tags.forEach(tag => tags.append(element('span', tag)));
+    content.append(tags);
+  }
+  if (d.section) {
+    const link = element('a', d.linkLabel, 'button primary preview-section-link');
+    link.href = '#' + d.section;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.close(d.section);
+    });
+    content.append(link);
+  }
+  previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  dialog.returnValue = '';
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.querySelector('.dialog-content').scrollTop = 0;
+  animateCardOpen(button);
+  dialog.querySelector('.close-dialog').focus({preventScroll: true});
+}));
 let cardMotion;let cardClosing=false;
 function cardOrigin(source,target=dialog){
  const from=source.getBoundingClientRect(),to=target.getBoundingClientRect();
@@ -94,7 +213,20 @@ function closeCard(){
 dialog.addEventListener('cancel',event=>{event.preventDefault();closeCard();});
 dialog.querySelectorAll('.close-dialog,.close-text').forEach(b=>b.addEventListener('click',()=>closeCard()));
 dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeCard();}});
-dialog.addEventListener('close',()=>{dialog.classList.remove('mobile-card-open');previousFocus?.classList.remove('mobile-selected');document.body.style.overflow=previousOverflow;previousFocus?.focus({preventScroll:true});});
+dialog.addEventListener('close', () => {
+  dialog.classList.remove('mobile-card-open');
+  previousFocus?.classList.remove('mobile-selected');
+  document.body.style.overflow = previousOverflow;
+  const section = document.getElementById(dialog.returnValue);
+  if (section) {
+    section.tabIndex = -1;
+    section.focus({preventScroll: true});
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth'});
+  } else {
+    previousFocus?.focus({preventScroll: true});
+  }
+});
 let toastTimer;function toast(text){const t=document.querySelector('#toast');t.textContent=text;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),3200);}
 document.querySelector('#copy-email').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vedeshemandi@gmail.com');toast('Email address copied.');}catch{toast('Email: vedeshemandi@gmail.com');}});
 document.querySelector('#year').textContent=new Date().getFullYear();
