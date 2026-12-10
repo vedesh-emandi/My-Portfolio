@@ -207,16 +207,16 @@ function closeCard(){
  const style=getComputedStyle(dialog);
  const light=matchMedia('(max-width:600px)').matches?{boxShadow:[style.boxShadow,'0 0 0 #8fffd500'],backgroundColor:[style.backgroundColor,'#101a28'],borderColor:[style.borderColor,'#40586a']}:{};
  cardMotion?.cancel();dialog.classList.add('card-closing');
- // Trial a shorter, flatter return on the Skills preview.
- const skillsPreview = previousFocus?.dataset.detail === 'skillsPreview';
- const destination = cardOrigin(previousFocus, dialog, skillsPreview ? 0 : -18);
+ // Use the gentler return for identity-diagram previews only.
+ const diagramPreview = ['introPreview', 'experiencePreview', 'skillsPreview', 'workPreview', 'credentialsPreview', 'contactPreview'].includes(previousFocus?.dataset.detail);
+ const destination = cardOrigin(previousFocus, dialog, diagramPreview ? 0 : -18);
  cardMotion = dialog.animate({
   transform: [current, destination],
-  opacity: skillsPreview ? [currentOpacity, currentOpacity, 0] : [currentOpacity, 0],
+  opacity: diagramPreview ? [currentOpacity, currentOpacity, 0] : [currentOpacity, 0],
   ...light
  }, {
-  duration: skillsPreview ? 320 : 380,
-  easing: skillsPreview ? 'cubic-bezier(.2,.7,.3,1)' : 'cubic-bezier(.4,0,.2,1)',
+  duration: diagramPreview ? 320 : 380,
+  easing: diagramPreview ? 'cubic-bezier(.2,.7,.3,1)' : 'cubic-bezier(.4,0,.2,1)',
   fill: 'forwards'
  });
  cardMotion.finished.then(()=>{dialog.close();cardMotion.cancel();dialog.classList.remove('card-closing');cardClosing=false;}).catch(()=>{});
